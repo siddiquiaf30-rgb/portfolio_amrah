@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amrah Siddiqui — Content Creator</title>
-<meta name="description" content="Amrah Siddiqui creates captivating short-form reels, social media content and QR menu webpages for cafes, restaurants, clinics, hospitality and real estate brands.">
+<meta name="description" content="Amrah Siddiqui helps businesses build their online presence through engaging content, strategic social media management and creative storytelling.">
 <style>
   :root{
     --bg:#0b0b0f; --panel:#15151d; --panel2:#1c1c27;
@@ -24,39 +24,38 @@
   .nav nav a:hover{color:var(--gold2)}
   .hero{padding:76px 0 58px;background:radial-gradient(700px 380px at 80% 0%,rgba(232,182,76,.22),transparent 60%),radial-gradient(600px 340px at 0% 30%,rgba(120,80,220,.18),transparent 60%)}
   .eyebrow{color:var(--gold);font-weight:900;letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:16px}
-  h1{font-size:clamp(44px,9vw,92px);line-height:.98;font-weight:900;letter-spacing:-.02em}
+  h1{font-size:clamp(40px,8vw,84px);line-height:1.02;font-weight:900;letter-spacing:-.02em;max-width:900px}
   h1 .gold{color:var(--gold)}
-  .role{font-size:clamp(20px,4vw,34px);font-weight:900;margin-top:14px}
-  .lead{color:var(--muted);font-size:18px;max-width:680px;margin-top:18px}
+  .lead{color:var(--muted);font-size:18px;max-width:700px;margin-top:20px}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-  .btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:900;font-size:15px;border:2px solid var(--gold)}
+  .btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:900;font-size:15px;border:2px solid var(--gold);cursor:pointer;background:transparent;color:inherit;font-family:inherit}
   .btn.primary{background:var(--gold);color:#141005}
   .btn.ghost{color:var(--gold2)}
   section{padding:58px 0}
   h2{font-size:clamp(30px,5vw,46px);font-weight:900;line-height:1.1;margin-bottom:12px}
-  .sub{color:var(--muted);max-width:700px;margin-bottom:28px}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:28px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px}
   .card h3{font-size:20px;margin-bottom:8px}
   .card p{color:var(--muted);font-size:15px}
   .tag{display:inline-block;color:#141005;background:var(--gold);font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;margin-bottom:14px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .skill{border:1px solid var(--line);color:var(--gold2);font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;background:var(--panel)}
   .work-card{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
   .work-card .sector{color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
-  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
   .video-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
   .video-card video{width:100%;aspect-ratio:9/14;object-fit:cover;background:#000;display:block}
   .video-card .meta{padding:16px}
   .video-card h3{font-size:17px;text-transform:capitalize}
   .empty{border:1px dashed var(--line);border-radius:20px;padding:28px;color:var(--muted)}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
-  .step b{color:var(--gold);font-size:28px;display:block;margin-bottom:8px}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px}
   .booking{background:linear-gradient(160deg,#221a08,#15151d);border:1px solid var(--line);border-radius:24px;padding:30px}
   label{font-weight:800;font-size:14px;display:block;margin:16px 0 6px}
   input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0f0f16;color:#fff;font-size:15px}
   textarea{min-height:110px;resize:vertical}
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-  @media(max-width:640px){.nav nav{display:none}.hero{padding-top:52px}}
+  @media(max-width:760px){.nav nav{display:none}.hero{padding-top:52px}}
 </style>
 </head>
 <body>
@@ -64,101 +63,104 @@
   <div class="wrap nav">
     <div class="brand">AMRAH <span>SIDDIQUI</span></div>
     <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About Me</a>
       <a href="#services">Services</a>
-      <a href="#work">Sample Work</a>
-      <a href="#videos">Videos</a>
-      <a href="#book">Book</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero" id="home">
     <div class="wrap">
       <p class="eyebrow">Content Creator</p>
-      <h1>AMRAH<br><span class="gold">SIDDIQUI</span></h1>
-      <p class="role">Reels that make people stop, watch and remember your brand.</p>
-      <p class="lead">Captivating short-form pitch and promo reels, social media content, and QR menu webpages for cafes, restaurants, clinics, hospitality and real estate brands.</p>
+      <h1>AMRAH SIDDIQUI — <span class="gold">Creative Content That Makes Brands Stand Out.</span></h1>
+      <p class="lead">I help businesses build their online presence through engaging content, strategic social media management and creative storytelling.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">See Sample Work</a>
-        <a class="btn ghost" href="#book">Book a Reel</a>
+        <a class="btn primary" href="#portfolio">View My Work</a>
+        <a class="btn ghost" href="#contact">Let&rsquo;s Work Together</a>
       </div>
     </div>
   </div>
 
+  <section id="about">
+    <div class="wrap">
+      <h2>About Me</h2>
+      <p class="sub">I create bold, captivating short-form content that helps businesses get noticed, remembered and chosen. My work focuses on strong branding, clear messages and reels people actually stop to watch — for cafes, restaurants, clinics, hospitality and real estate brands.</p>
+      <div class="skills">
+        <span class="skill">Content Creation</span>
+        <span class="skill">Video Editing</span>
+        <span class="skill">Short-Form Reels</span>
+        <span class="skill">Social Media Management</span>
+        <span class="skill">Creative Storytelling</span>
+        <span class="skill">QR Menu Webpages</span>
+      </div>
+    </div>
+  </section>
+
   <section id="services">
     <div class="wrap">
       <h2>Services</h2>
-      <p class="sub">Bold text, fast cuts, strong branding and a clear message — made for Instagram and Facebook.</p>
+      <p class="sub">Everything your brand needs to show up online with confidence.</p>
       <div class="grid">
         <article class="card">
-          <span class="tag">Reels</span>
-          <h3>Pitch &amp; Promo Reels</h3>
-          <p>Short, captivating reels with animated logo intro and outro, close-ups, beat-paced cuts and bold, easy-to-read text.</p>
+          <span class="tag">Content Creation</span>
+          <h3>Content Creation</h3>
+          <p>Engaging reels and posts made around your brand, your offers and your audience — with bold text, strong visuals and a clear message.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Video Editing</span>
+          <h3>Video Editing</h3>
+          <p>Fast cuts, close-ups, animated logo intro and outro, effects and voiceover-ready edits that keep viewers watching till the end.</p>
         </article>
         <article class="card">
           <span class="tag">Social Media</span>
-          <h3>Social Media Content</h3>
-          <p>Regular content ideas and reels that keep your page active and show customers why they should choose you.</p>
-        </article>
-        <article class="card">
-          <span class="tag">QR Menu</span>
-          <h3>QR Menu Webpages</h3>
-          <p>A menu webpage with add-to-cart and WhatsApp checkout, plus a QR code customers can scan at the table.</p>
+          <h3>Social Media Management</h3>
+          <p>Strategic content planning and regular posting that keeps your page active and builds your online presence step by step.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="work">
+  <section id="portfolio">
     <div class="wrap">
-      <h2>Sample Work</h2>
-      <p class="sub">Sample and concept pitch reels created to show different styles for different industries.</p>
+      <h2>Portfolio</h2>
+      <p class="sub">Sample and concept pitch work created to show different styles for different industries. New videos added to this portfolio appear below automatically.</p>
       <div class="grid">
         <article class="card work-card"><p class="sector">Hospitality</p><h3>Poet Hospitality Group</h3><p>Royal dining, rooftop celebrations, weddings and events in one captivating reel.</p></article>
         <article class="card work-card"><p class="sector">Dental Clinic</p><h3>Central Dental &amp; Oral Surgery</h3><p>A bold, professional clinic reel with clear services and a strong booking message.</p></article>
         <article class="card work-card"><p class="sector">Cafe / Bakery</p><h3>Burning Brownie</h3><p>Fast CapCut-style cuts, close-ups and popping text for a cafe audience.</p></article>
         <article class="card work-card"><p class="sector">Real Estate · Massachusetts</p><h3>USA Realty LLC</h3><p>A professional real-estate reel for buyers, sellers and investors.</p></article>
       </div>
-    </div>
-  </section>
-
-  <section id="videos">
-    <div class="wrap">
-      <h2>Latest Videos</h2>
-      <p class="sub">New reels uploaded to this portfolio appear here automatically.</p>
       <div id="videoGrid" class="videos">
         <div class="empty">Loading videos…</div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="contact">
     <div class="wrap">
-      <h2>How It Works</h2>
-      <p class="sub">Simple, clear and made around your brand.</p>
-      <div class="steps">
-        <div class="step"><b>01</b><h3>Share Your Brand</h3><p>Send your logo, photos, website or social page.</p></div>
-        <div class="step"><b>02</b><h3>Sample Reel</h3><p>See a sample reel made in your branding and style.</p></div>
-        <div class="step"><b>03</b><h3>Changes</h3><p>Tell me what to change — text, colours, order or music.</p></div>
-        <div class="step"><b>04</b><h3>Post &amp; Grow</h3><p>Receive a phone-ready reel, ready to post.</p></div>
+      <h2>Contact</h2>
+      <p class="sub">Ready to make your brand stand out? Send a message and let&rsquo;s work together.</p>
+      <div class="contact-grid">
+        <article class="card"><span class="tag">Email</span><h3>Email</h3><p id="contactEmail">Coming soon</p></article>
+        <article class="card"><span class="tag">WhatsApp</span><h3>WhatsApp</h3><p id="contactWhatsapp">Coming soon</p></article>
+        <article class="card"><span class="tag">Social Media</span><h3>Social Media</h3><p id="contactSocial">Coming soon</p></article>
       </div>
-    </div>
-  </section>
-
-  <section id="book">
-    <div class="wrap">
       <div class="booking">
-        <h2>Book a Reel</h2>
+        <h2 style="font-size:30px">Let&rsquo;s Work Together</h2>
         <p class="sub">Fill this in and copy the ready-made message to send.</p>
         <label for="biz">Business name</label>
         <input id="biz" type="text" placeholder="Your cafe, clinic or brand name">
         <label for="need">What do you need?</label>
         <select id="need">
+          <option>Content creation</option>
+          <option>Video editing</option>
+          <option>Social media management</option>
           <option>A sample pitch reel</option>
-          <option>Monthly reels / social media content</option>
           <option>A QR menu webpage</option>
-          <option>Reels + QR menu webpage</option>
         </select>
         <label for="msg">Your message</label>
         <textarea id="msg" readonly></textarea>
