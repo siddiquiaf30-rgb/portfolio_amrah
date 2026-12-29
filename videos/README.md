@@ -1,7 +1,9 @@
 # Videos
 
-Upload portfolio videos in this folder.
+This folder is kept from the earlier version of the portfolio website
+and is **not used by the current design**.
 
-- Use MP4 files, phone-ready size, under 25 MB each.
-- Name each file like its title, for example `burning-brownie-reel.mp4`.
-- Uploaded videos appear automatically in the Latest Videos section of the website.
+Videos are now added as Google Drive links in `videos.json` in the
+repository root — see the main `README.md` for the steps. Each Drive
+file must be shared as **Anyone with the link — Viewer** so visitors
+can play it on the website.

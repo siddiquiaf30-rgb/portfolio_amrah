@@ -1,18 +1,67 @@
-# Amrah Siddiqui — Portfolio Website
+# AMRAH SIDDIQUI — Portfolio Website
 
-Live portfolio website for **AMRAH SIDDIQUI — Content Creator**.
+Netflix-style video portfolio for **AMRAH SIDDIQUI — Content Creator**.
+This replaces the previous portfolio design. Changes will keep being made
+gradually on this version.
 
-## How to add a video yourself
+**Status: saved in GitHub, not live yet.** This repository is the code
+backup / pre-live copy. The site goes live only when the owner says the
+changes are final.
 
-1. Open the `videos` folder in this repository.
-2. Tap **Add file → Upload files**.
-3. Upload a phone-ready video (MP4 is best, keep it under 25 MB).
-4. Name the file like the title you want on the website, for example `poet-hospitality-reel.mp4`.
-5. Tap **Commit changes**.
+## Folder structure
 
-The video will appear automatically in the **Latest Videos** section of the website.
+- **Social Media Campaigns**
+  - Adam Azam
+  - Solar Fusion Power
+- **Sample Reels**
+  - Real Estate
+  - Hospitality & Cafes
+  - NGOs
+
+No videos are added yet — every folder shows "Coming soon" until video
+links are added.
+
+## How to add a video (Google Drive link)
+
+Videos live on Google Drive; the website only stores the link.
+
+1. Upload the video to Google Drive.
+2. Set its sharing to **Anyone with the link — Viewer**.
+   Without this, visitors cannot play the video on the website.
+3. Copy the file's share link (an individual file link, not a folder link).
+4. Open `videos.json` in this repository and add an entry inside the
+   `videos` list of the right subfolder, for example:
+
+   ```json
+   { "title": "My Reel Title", "driveUrl": "https://drive.google.com/file/d/FILE_ID/view?usp=sharing" }
+   ```
+
+5. Commit the change. The website turns the Drive link into an embedded
+   player automatically and pulls the poster image from Drive.
+   An optional `"poster"` image URL can be added to the entry to override
+   the Drive poster.
+
+## Admin login
+
+The **Admin Login** button on the page is a placeholder in this saved
+copy — it is not a real lock, and no email check is hard-coded into the
+public code. When the site goes live, the real admin area (add videos
+from the page itself, category-wise) will be protected with
+**Cloudflare Access** using an email one-time PIN restricted to the
+owner's admin email, with video entries kept in Cloudflare storage.
+Until then, videos are added by editing `videos.json` as above.
+
+## Files
+
+- `index.html` — the whole page (dark Netflix-style layout, folder rows,
+  Drive video player, services, contact).
+- `videos.json` — folder structure and video entries. This is the file
+  to edit when adding videos.
+- `videos/` — kept from the earlier version; not used by the current
+  design, which plays videos from Google Drive links.
 
 ## Changes
 
-Theme, colours, text, sections and video order can be changed any time.
-The live link stays the same after every update.
+Theme, colours, text, folders and video order can be changed any time.
+Contact details (email, WhatsApp, social links) show "Coming soon"
+until the owner provides the ones to publish.
