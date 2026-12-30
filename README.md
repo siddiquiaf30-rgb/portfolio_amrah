@@ -21,6 +21,26 @@ changes are final.
 No videos are added yet — every folder shows "Coming soon" until video
 links are added.
 
+The page also has a **QR Menu Pages** section with sample-labelled cards
+for the cafe QR menu pages (Burning Brownie, River Gardens Café,
+Kennington Lane Cafe). These are sample pages, not the cafes' official
+pages. Their demo links are not added yet, so each card shows
+"Link coming soon".
+
+## How to add a QR menu page link
+
+1. Open `videos.json` in this repository.
+2. Find the `qrPages` list and paste the demo link into the `url` field
+   of the matching cafe, for example:
+
+   ```json
+   { "name": "Burning Brownie", "url": "https://example.com/burning-brownie-menu" }
+   ```
+
+3. Commit the change. The card then shows "View Sample" and opens the
+   link in a new tab. Leave `url` empty (`""`) to keep
+   "Link coming soon".
+
 ## How to add a video (Google Drive link)
 
 Videos live on Google Drive; the website only stores the link.
@@ -54,9 +74,10 @@ Until then, videos are added by editing `videos.json` as above.
 ## Files
 
 - `index.html` — the whole page (dark Netflix-style layout, folder rows,
-  Drive video player, services, contact).
-- `videos.json` — folder structure and video entries. This is the file
-  to edit when adding videos.
+  QR menu pages section, Drive video player, services, contact).
+- `videos.json` — folder structure, video entries and QR menu page
+  links (`qrPages`). This is the file to edit when adding videos or
+  QR menu links.
 - `videos/` — kept from the earlier version; not used by the current
   design, which plays videos from Google Drive links.
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AMRAH SIDDIQUI — Content Creator | Video Portfolio</title>
-<meta name="description" content="AMRAH SIDDIQUI — Content Creator. Creative content that makes brands stand out: social media campaigns, real estate videos, hospitality and cafe reels.">
+<meta name="description" content="AMRAH SIDDIQUI — Content Creator. Creative content that makes brands stand out: social media campaigns, real estate videos, hospitality and cafe reels, QR menu pages.">
 <style>
   :root{
     --bg:#0b0b0f; --bg2:#14141c; --card:#1c1c28; --line:rgba(255,255,255,.12);
@@ -60,6 +60,20 @@
   .card .meta span{color:var(--muted);font-size:12px}
   .card button.watch{width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:#fff;font-weight:800;padding:11px;cursor:pointer;font-size:13px}
   .card button.watch:hover{background:var(--accent)}
+  .qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 12px}
+  .qr-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+  .qr-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4)}
+  .qr-poster{aspect-ratio:16/10;background:linear-gradient(150deg,#123b36,#14141c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;position:relative}
+  .qr-glyph{width:64px;height:64px;border:3px solid #fff;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+  .qr-glyph i{background:#fff;border-radius:3px}
+  .qr-glyph i:nth-child(4){background:var(--accent2)}
+  .sample-badge{position:absolute;top:12px;left:12px;background:var(--accent2);color:#111;font-weight:900;letter-spacing:.14em;font-size:10px;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+  .qr-card .meta{padding:14px 16px}
+  .qr-card .meta strong{display:block;font-size:16px}
+  .qr-card .meta span{color:var(--muted);font-size:13px}
+  .qr-link{display:block;text-align:center;border-top:1px solid var(--line);color:#fff;font-weight:800;padding:12px;font-size:13px}
+  a.qr-link:hover{background:var(--accent)}
+  .qr-link.disabled{color:var(--muted);cursor:default}
   .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0 12px}
   .service{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:24px}
   .service h3{font-size:18px;margin-bottom:8px}
@@ -91,6 +105,7 @@
     <a class="brand" href="#top">AMRAH <span>SIDDIQUI</span></a>
     <nav>
       <a href="#work">Work</a>
+      <a href="#qr-menus">QR Menus</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
       <button class="admin-btn keep" id="adminLoginBtn" type="button">Admin Login</button>
@@ -117,6 +132,14 @@
     <noscript><p style="color:var(--muted);padding:20px 0">Enable JavaScript to browse the video folders.</p></noscript>
   </div>
 
+  <section id="qr-menus">
+    <div class="wrap">
+      <div class="folder-head"><h2><span class="bar"></span>QR Menu Pages</h2><span class="folder-tag">Sample cafe menu pages with QR code and add-to-cart ordering</span></div>
+      <div class="qr-grid" id="qrPages" aria-live="polite"></div>
+      <noscript><p style="color:var(--muted);padding:20px 0">Enable JavaScript to browse the QR menu pages.</p></noscript>
+    </div>
+  </section>
+
   <section id="services">
     <div class="wrap">
       <div class="folder-head"><h2><span class="bar"></span>Services</h2></div>
@@ -124,6 +147,7 @@
         <div class="service"><h3>Content Creation</h3><p>Scroll-stopping reels and short-form videos made for your brand, your audience and your offer.</p></div>
         <div class="service"><h3>Video Editing</h3><p>Fast cuts, bold on-screen text and clean finishing that keeps viewers watching till the end.</p></div>
         <div class="service"><h3>Social Media Management</h3><p>Planned content, consistent posting and campaigns that build a real online presence.</p></div>
+        <div class="service"><h3>QR Menu Pages</h3><p>Cafe menu webpages customers open by scanning a QR code, with add-to-cart ordering built in.</p></div>
       </div>
     </div>
   </section>
@@ -171,6 +195,11 @@ var FALLBACK_DATA = {
       { name: "Hospitality & Cafes", videos: [] },
       { name: "NGOs", videos: [] }
     ]}
+  ],
+  qrPages: [
+    { name: "Burning Brownie", url: "" },
+    { name: "River Gardens Café", url: "" },
+    { name: "Kennington Lane Cafe", url: "" }
   ]
 };
 
@@ -284,6 +313,48 @@ function renderFolders(data) {
   });
 }
 
+// Sample QR menu pages. Each entry in videos.json "qrPages" has a name and
+// a url. While url is empty the card shows "Link coming soon"; once the
+// demo link is pasted in, the card opens it in a new tab. These are sample
+// pages, not the cafes' official pages.
+function qrPageCard(page) {
+  var card = el("article", "qr-card");
+  var poster = el("div", "qr-poster");
+  poster.appendChild(el("span", "sample-badge", "Sample"));
+  var glyph = el("div", "qr-glyph");
+  glyph.setAttribute("aria-hidden", "true");
+  for (var i = 0; i < 4; i++) glyph.appendChild(el("i"));
+  poster.appendChild(glyph);
+  poster.appendChild(el("div", "folder-name", "QR Menu Page"));
+  card.appendChild(poster);
+  var meta = el("div", "meta");
+  meta.appendChild(el("strong", null, page.name));
+  meta.appendChild(el("span", null, "Sample QR menu page with add-to-cart ordering"));
+  card.appendChild(meta);
+  var url = String(page.url || "").trim();
+  if (/^https?:\/\//i.test(url)) {
+    var link = el("a", "qr-link", "View Sample ↗");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    card.appendChild(link);
+  } else {
+    card.appendChild(el("span", "qr-link disabled", "Link coming soon"));
+  }
+  return card;
+}
+
+function renderQrPages(data) {
+  var root = document.getElementById("qrPages");
+  root.innerHTML = "";
+  (data.qrPages || []).forEach(function (page) { root.appendChild(qrPageCard(page)); });
+}
+
+function render(data) {
+  renderFolders(data);
+  renderQrPages(data);
+}
+
 function openPlayer(video) {
   var embed = driveEmbedUrl(video.driveUrl);
   var dialog = document.getElementById("playerDialog");
@@ -319,8 +390,8 @@ document.getElementById("adminLoginBtn").addEventListener("click", function () {
 
 fetch("videos.json", { cache: "no-cache" })
   .then(function (res) { if (!res.ok) throw new Error("videos.json " + res.status); return res.json(); })
-  .then(renderFolders)
-  .catch(function () { renderFolders(FALLBACK_DATA); });
+  .then(render)
+  .catch(function () { render(FALLBACK_DATA); });
 </script>
 </body>
 </html>
