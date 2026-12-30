@@ -61,12 +61,22 @@
   .card button.watch{width:100%;background:transparent;border:0;border-top:1px solid var(--line);color:#fff;font-weight:800;padding:11px;cursor:pointer;font-size:13px}
   .card button.watch:hover{background:var(--accent)}
   .qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0 12px}
-  .qr-card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
-  .qr-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4)}
-  .qr-poster{aspect-ratio:16/10;background:linear-gradient(150deg,#123b36,#14141c 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;position:relative}
-  .qr-glyph{width:64px;height:64px;border:3px solid #fff;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+  .qr-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .qr-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.45);box-shadow:0 18px 38px rgba(0,0,0,.55)}
+  .qr-poster{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;position:relative;isolation:isolate}
+  .qr-poster::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:18px 18px;opacity:.5}
+  .qr-poster::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:75%;z-index:-1;background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);filter:blur(6px)}
+  /* Warm cafe-toned themes, one per card (CSS only, no photos) */
+  .qr-card:nth-child(1) .qr-poster{background:radial-gradient(420px 220px at 85% -10%,rgba(245,158,11,.55),transparent 60%),linear-gradient(150deg,#4a2410,#2a1408 55%,#171019)}
+  .qr-card:nth-child(2) .qr-poster{background:radial-gradient(420px 220px at 85% -10%,rgba(45,212,191,.5),transparent 60%),linear-gradient(150deg,#0c3b34,#0a2422 55%,#101820)}
+  .qr-card:nth-child(3) .qr-poster{background:radial-gradient(420px 220px at 85% -10%,rgba(244,114,182,.45),transparent 60%),linear-gradient(150deg,#3d1530,#241020 55%,#171019)}
+  .qr-card:nth-child(1):hover{box-shadow:0 18px 42px rgba(217,119,6,.35)}
+  .qr-card:nth-child(2):hover{box-shadow:0 18px 42px rgba(20,184,166,.32)}
+  .qr-card:nth-child(3):hover{box-shadow:0 18px 42px rgba(219,39,119,.3)}
+  .qr-glyph{width:64px;height:64px;border:3px solid #fff;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:rgba(0,0,0,.28);box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35)}
   .qr-glyph i{background:#fff;border-radius:3px}
   .qr-glyph i:nth-child(4){background:var(--accent2)}
+  .qr-poster .folder-name{background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;padding:6px 14px;border-radius:999px}
   .sample-badge{position:absolute;top:12px;left:12px;background:var(--accent2);color:#111;font-weight:900;letter-spacing:.14em;font-size:10px;text-transform:uppercase;padding:5px 10px;border-radius:4px}
   .qr-card .meta{padding:14px 16px}
   .qr-card .meta strong{display:block;font-size:16px}
