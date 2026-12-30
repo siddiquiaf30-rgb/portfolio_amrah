@@ -24,8 +24,8 @@ links are added.
 The page also has a **QR Menu Pages** section with sample-labelled cards
 for the cafe QR menu pages (Burning Brownie, River Gardens Café,
 Kennington Lane Cafe). These are sample pages, not the cafes' official
-pages. Their demo links are not added yet, so each card shows
-"Link coming soon".
+pages. The River Gardens Café demo link is added; the other two demo
+links are still pending, so those cards show "Link coming soon".
 
 ## How to add a QR menu page link
 
