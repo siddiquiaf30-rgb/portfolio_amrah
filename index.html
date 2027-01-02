@@ -107,13 +107,16 @@
   .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
   .dialog-head strong{font-size:16px}
   .close-btn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:7px 14px;font-weight:800;cursor:pointer}
-  .player{aspect-ratio:9/16;background:#000;max-height:76vh;width:min(100%,calc(76vh*9/16));margin:0 auto}
-  .player-fallback{padding:12px 20px;text-align:center;border-top:1px solid var(--line)}
-  .player-fallback a{color:var(--accent);font-weight:800;font-size:14px}
+  .player{position:relative;aspect-ratio:9/16;background:#000;max-height:76vh;width:min(100%,calc(76vh*9/16));margin:0 auto}
+  .player-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;color:var(--accent);font-family:'Poppins','Inter',Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em;z-index:2;transition:opacity .35s ease}
+  .player-loading.done{opacity:0;pointer-events:none}
+  .spinner{width:52px;height:52px;border-radius:50%;border:4px solid rgba(212,175,55,.22);border-top-color:var(--accent);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .poster{position:relative;cursor:pointer}
   .poster .play-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
   .poster .play-badge span{width:58px;height:58px;border-radius:50%;background:rgba(212,175,55,.92);color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:5px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-  .player iframe{width:100%;height:100%;border:0;display:block}
+  .player iframe{width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .35s ease}
+  .player iframe.ready{opacity:1}
   .dialog-body{padding:20px;color:var(--muted)}
   @media (max-width:640px){
     .nav nav a:not(.keep){display:none}
@@ -195,7 +198,6 @@
 <dialog id="playerDialog">
   <div class="dialog-head"><strong id="playerTitle">Video</strong><button class="close-btn" data-close type="button">Close ✕</button></div>
   <div class="player" id="playerBox"></div>
-  <div class="player-fallback" id="playerFallback"></div>
 </dialog>
 
 <dialog id="adminDialog">
@@ -443,23 +445,32 @@ function openPlayer(video) {
   var box = document.getElementById("playerBox");
   box.innerHTML = "";
   if (embed) {
+    var loading = el("div", "player-loading");
+    loading.setAttribute("role", "status");
+    loading.setAttribute("aria-live", "polite");
+    var spinner = el("div", "spinner");
+    spinner.setAttribute("aria-hidden", "true");
+    var loadingText = el("span", null, "Loading…");
+    loading.appendChild(spinner);
+    loading.appendChild(loadingText);
+    box.appendChild(loading);
     var frame = document.createElement("iframe");
-    frame.src = embed + "?autoplay=1";
     frame.allow = "autoplay; encrypted-media; picture-in-picture";
     frame.allowFullscreen = true;
     frame.title = video.title || "Video player";
+    var loadTimer = setTimeout(function () {
+      loadingText.textContent = "Still loading…";
+    }, 15000);
+    frame.addEventListener("load", function () {
+      clearTimeout(loadTimer);
+      frame.classList.add("ready");
+      loading.classList.add("done");
+      setTimeout(function () { if (loading.parentNode) loading.parentNode.removeChild(loading); }, 400);
+    });
+    frame.src = embed + "?autoplay=1";
     box.appendChild(frame);
   } else {
     box.appendChild(el("p", null, "This video link could not be played."));
-  }
-  var fb = document.getElementById("playerFallback");
-  fb.innerHTML = "";
-  if (video.driveUrl) {
-    var a = el("a", null, "Video na chale to yahan tap karke Google Drive mein dekho ↗");
-    a.href = video.driveUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    fb.appendChild(a);
   }
   dialog.showModal();
 }
