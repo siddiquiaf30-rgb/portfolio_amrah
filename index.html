@@ -102,12 +102,17 @@
   a.slot:hover{border-color:var(--accent)}
   a.slot span{color:var(--accent)}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
-  dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--text);max-width:min(920px,94vw);width:920px;padding:0}
+  dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--text);max-width:min(520px,94vw);width:520px;padding:0;margin:auto}
   dialog::backdrop{background:rgba(0,0,0,.78)}
   .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line)}
   .dialog-head strong{font-size:16px}
   .close-btn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:6px;padding:7px 14px;font-weight:800;cursor:pointer}
-  .player{aspect-ratio:16/9;background:#000}
+  .player{aspect-ratio:9/16;background:#000;max-height:76vh;width:min(100%,calc(76vh*9/16));margin:0 auto}
+  .player-fallback{padding:12px 20px;text-align:center;border-top:1px solid var(--line)}
+  .player-fallback a{color:var(--accent);font-weight:800;font-size:14px}
+  .poster{position:relative;cursor:pointer}
+  .poster .play-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .poster .play-badge span{width:58px;height:58px;border-radius:50%;background:rgba(212,175,55,.92);color:#0A0A0A;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:5px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
   .player iframe{width:100%;height:100%;border:0;display:block}
   .dialog-body{padding:20px;color:var(--muted)}
   @media (max-width:640px){
@@ -190,6 +195,7 @@
 <dialog id="playerDialog">
   <div class="dialog-head"><strong id="playerTitle">Video</strong><button class="close-btn" data-close type="button">Close ✕</button></div>
   <div class="player" id="playerBox"></div>
+  <div class="player-fallback" id="playerFallback"></div>
 </dialog>
 
 <dialog id="adminDialog">
@@ -331,11 +337,16 @@ function videoCard(video, folderName) {
     img.src = posterUrl;
     img.alt = video.title || folderName;
     img.loading = "lazy";
+    img.onerror = function () { img.remove(); poster.classList.remove("has-img"); };
     poster.appendChild(img);
+    var badge = el("div", "play-badge");
+    badge.appendChild(el("span", null, "▶"));
+    poster.appendChild(badge);
   } else {
     poster.appendChild(el("div", "play", "▶"));
     poster.appendChild(el("div", "folder-name", folderName));
   }
+  poster.addEventListener("click", function () { openPlayer(video); });
   card.appendChild(poster);
   var meta = el("div", "meta");
   meta.appendChild(el("strong", null, video.title || "Untitled video"));
@@ -433,13 +444,22 @@ function openPlayer(video) {
   box.innerHTML = "";
   if (embed) {
     var frame = document.createElement("iframe");
-    frame.src = embed;
+    frame.src = embed + "?autoplay=1";
     frame.allow = "autoplay; encrypted-media; picture-in-picture";
     frame.allowFullscreen = true;
     frame.title = video.title || "Video player";
     box.appendChild(frame);
   } else {
     box.appendChild(el("p", null, "This video link could not be played."));
+  }
+  var fb = document.getElementById("playerFallback");
+  fb.innerHTML = "";
+  if (video.driveUrl) {
+    var a = el("a", null, "Video na chale to yahan tap karke Google Drive mein dekho ↗");
+    a.href = video.driveUrl;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    fb.appendChild(a);
   }
   dialog.showModal();
 }
