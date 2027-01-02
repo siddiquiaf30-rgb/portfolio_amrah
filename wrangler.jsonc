@@ -1,1 +1,13 @@
-{"assets":{"directory":"."},"compatibility_date":"2026-12-01","name":"portfolio-amrah"}
+{
+  "name": "portfolio-amrah",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/admin", "/admin/*", "/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "PORTFOLIO_KV" }
+  ]
+}

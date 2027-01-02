@@ -200,13 +200,6 @@
   <div class="player" id="playerBox"></div>
 </dialog>
 
-<dialog id="adminDialog">
-  <div class="dialog-head"><strong>Admin Login</strong><button class="close-btn" data-close type="button">Close ✕</button></div>
-  <div class="dialog-body">
-    <p>Admin access is enabled when this website goes live. The live admin area will be protected so only the site owner can log in and add videos.</p>
-  </div>
-</dialog>
-
 <script>
 // Fallback data, used only if videos.json cannot be loaded (for example when
 // this file is opened directly from disk). Keep it in sync with videos.json.
@@ -486,10 +479,10 @@ document.querySelectorAll("dialog").forEach(function (dialog) {
 });
 
 document.getElementById("adminLoginBtn").addEventListener("click", function () {
-  document.getElementById("adminDialog").showModal();
+  window.location.href = "/admin";
 });
 
-fetch("videos.json", { cache: "no-cache" })
+fetch("/api/videos", { cache: "no-cache" })
   .then(function (res) { if (!res.ok) throw new Error("videos.json " + res.status); return res.json(); })
   .then(render)
   .catch(function () { render(FALLBACK_DATA); });
