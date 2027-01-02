@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0b0f; --bg2:#14141c; --card:#1c1c28; --line:rgba(255,255,255,.12);
-    --text:#ffffff; --muted:#c9c9d6; --accent:#e50914; --accent2:#f5c518; --teal:#14b8a6;
+    --bg:#1A1A2E; --bg2:#22223A; --card:#262640; --line:rgba(255,255,255,.12);
+    --text:#FAF7F5; --muted:#CFCBE0; --accent:#6C4DFF; --accent2:#FF5E5B; --teal:#FF5E5B;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -20,7 +20,7 @@
   button,input,select,textarea{font-family:inherit}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(11,11,15,.82));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(26,26,46,.94),rgba(26,26,46,.84));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
   .brand{font-weight:900;letter-spacing:.08em;font-size:15px}
   .brand span{color:var(--accent)}
@@ -29,9 +29,9 @@
   .admin-btn{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:6px;font-weight:800;cursor:pointer;font-size:14px}
   .admin-btn:hover{border-color:var(--accent);color:#fff;background:var(--accent)}
   .hero{position:relative;padding:88px 0 70px;background:
-    radial-gradient(760px 420px at 85% 0%,rgba(229,9,20,.38),transparent 62%),
-    radial-gradient(640px 400px at 8% 30%,rgba(20,184,166,.22),transparent 62%),
-    linear-gradient(180deg,#17121f 0%,var(--bg) 88%)}
+    radial-gradient(760px 420px at 85% 0%,rgba(108,77,255,.5),transparent 62%),
+    radial-gradient(640px 400px at 8% 30%,rgba(255,94,91,.28),transparent 62%),
+    linear-gradient(180deg,#23233D 0%,var(--bg) 88%)}
   .eyebrow{display:inline-block;background:var(--accent);color:#fff;font-weight:900;letter-spacing:.22em;font-size:11px;text-transform:uppercase;padding:7px 14px;border-radius:4px;margin-bottom:22px}
   h1{font-size:clamp(38px,7vw,76px);line-height:1.02;font-weight:900;max-width:900px}
   h1 .gold{color:var(--accent2)}
@@ -40,7 +40,7 @@
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
   .btn{display:inline-block;padding:13px 28px;border-radius:6px;font-weight:900;font-size:15px}
   .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:#f6121d}
+  .btn-primary:hover{background:#7D63FF}
   .btn-ghost{background:rgba(255,255,255,.14);color:#fff}
   .btn-ghost:hover{background:rgba(255,255,255,.24)}
   section{padding:44px 0 8px}
@@ -54,7 +54,7 @@
   .row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 20px;scrollbar-width:thin}
   .card{flex:0 0 220px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
   .card:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(255,255,255,.4)}
-  .poster{aspect-ratio:9/13;background:linear-gradient(160deg,#2a2a3d,#14141c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px}
+  .poster{aspect-ratio:9/13;background:linear-gradient(160deg,#34345A,#22223A 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px}
   .poster img{width:100%;height:100%;object-fit:cover;display:block}
   .poster.has-img{padding:0}
   .play{width:54px;height:54px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;padding-left:4px}
@@ -82,7 +82,7 @@
   .qr-glyph i{background:#fff;border-radius:3px}
   .qr-glyph i:nth-child(4){background:var(--accent2)}
   .qr-poster .folder-name{background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;padding:6px 14px;border-radius:999px}
-  .sample-badge{position:absolute;top:12px;left:12px;background:var(--accent2);color:#111;font-weight:900;letter-spacing:.14em;font-size:10px;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+  .sample-badge{position:absolute;top:12px;left:12px;background:var(--accent2);color:#fff;font-weight:900;letter-spacing:.14em;font-size:10px;text-transform:uppercase;padding:5px 10px;border-radius:4px}
   .qr-card .meta{padding:14px 16px}
   .qr-card .meta strong{display:block;font-size:16px}
   .qr-card .meta span{color:var(--muted);font-size:13px}
@@ -93,7 +93,7 @@
   .service{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:24px}
   .service h3{font-size:18px;margin-bottom:8px}
   .service p{color:var(--muted);font-size:14px}
-  .contact{background:linear-gradient(135deg,rgba(229,9,20,.22),rgba(20,184,166,.14));border:1px solid var(--line);border-radius:14px;padding:34px 28px;margin:34px 0 50px}
+  .contact{background:linear-gradient(135deg,rgba(108,77,255,.32),rgba(255,94,91,.18));border:1px solid var(--line);border-radius:14px;padding:34px 28px;margin:34px 0 50px}
   .contact p{color:var(--muted);margin-top:8px}
   .contact-slots{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
   .slot{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-weight:700;font-size:14px}
@@ -206,36 +206,36 @@ var FALLBACK_DATA = {
   folders: [
     { name: "Social Media Campaigns", tagline: "Campaign videos for brands", subfolders: [
       { name: "Adam Azam", videos: [
-        { title: "Adam Azam — Week 1, Day 2", driveUrl: "https://drive.google.com/file/d/1qWNFe3HBDt1AsoXSFlftDc_eG3ifUrxE/view?usp=sharing" },
-        { title: "Adam Azam — Week 1, Day 3", driveUrl: "https://drive.google.com/file/d/1mXzK1KoiyZKAX2VQUE1GPQJraqEO-CQ1/view?usp=sharing" },
-        { title: "Adam Azam — Week 1, Day 4", driveUrl: "https://drive.google.com/file/d/1hrlgLWXizW4E875PQzcFm1tj-OwJttWY/view?usp=sharing" },
-        { title: "Adam Azam — Week 1, Day 6", driveUrl: "https://drive.google.com/file/d/1yb_HnaU_tGASE3FuDEJM5htgfeBe4XaW/view?usp=sharing" },
-        { title: "Adam Azam — Week 1", driveUrl: "https://drive.google.com/file/d/1JGStZTsy2BAT7qHikZJcQBSGWcJpfXpn/view?usp=sharing" },
-        { title: "Adam Azam — Week 1", driveUrl: "https://drive.google.com/file/d/1h_Noyqhya6IwXGUvJrBwBDCqAL9Euoio/view?usp=sharing" },
-        { title: "Adam Azam — Week 1", driveUrl: "https://drive.google.com/file/d/10a2Y2qxrek-v7GOVR4cDgP_boLIDFi0-/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 1", driveUrl: "https://drive.google.com/file/d/1Poa0-w9PDRfJRxrVX1k2LmocWNLidutp/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 2", driveUrl: "https://drive.google.com/file/d/1mm2P5NAhJ0h3o7csf6Vaj3_Md583yC19/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 3", driveUrl: "https://drive.google.com/file/d/1OOQGm84Bk8L61cL1qMJGEIvgxOVHBc4c/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 4", driveUrl: "https://drive.google.com/file/d/1EpIIp6exgbnN3X5rExEGobvZiQ0b8zr9/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 5", driveUrl: "https://drive.google.com/file/d/1m7lIx_GSp8e4sleOp1WVR4fbD7MQkK8L/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 6", driveUrl: "https://drive.google.com/file/d/12HU1lm06KK4EzNN3CAK8qgwMhf-5hmaS/view?usp=sharing" },
-        { title: "Adam Azam — Week 2, Day 7", driveUrl: "https://drive.google.com/file/d/1WiWMiARikFmFi2MDOa6kXf_12Fkx_CBO/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 1", driveUrl: "https://drive.google.com/file/d/1rqbX6Ul2DXYhC0rALcZtYgrz4UsCp-il/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 2", driveUrl: "https://drive.google.com/file/d/1odI_ANOl5t9135WGSFfiDT0CzNRmCfj6/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 3", driveUrl: "https://drive.google.com/file/d/12V_zb14lWQ6sHXpY_hLq7I85A_mPKyyP/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 4", driveUrl: "https://drive.google.com/file/d/1BcUS7_Ljldndn_HVlkZgypBW9V2L6cXW/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 5", driveUrl: "https://drive.google.com/file/d/1PQK4l_8EVxFly8-cnnSAWd2YJvvEWvhw/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 6", driveUrl: "https://drive.google.com/file/d/1gJO5-Kzsj3EySDr3QuffK3EQa1vlXXbl/view?usp=sharing" },
-        { title: "Adam Azam — Week 3, Day 7", driveUrl: "https://drive.google.com/file/d/1n2w2cTh0HEylJNnDV4-hTqaoyDhQPadO/view?usp=sharing" }
+        { title: "Promo Reel 1", driveUrl: "https://drive.google.com/file/d/1qWNFe3HBDt1AsoXSFlftDc_eG3ifUrxE/view?usp=sharing" },
+        { title: "Promo Reel 2", driveUrl: "https://drive.google.com/file/d/1mXzK1KoiyZKAX2VQUE1GPQJraqEO-CQ1/view?usp=sharing" },
+        { title: "Promo Reel 3", driveUrl: "https://drive.google.com/file/d/1hrlgLWXizW4E875PQzcFm1tj-OwJttWY/view?usp=sharing" },
+        { title: "Promo Reel 4", driveUrl: "https://drive.google.com/file/d/1yb_HnaU_tGASE3FuDEJM5htgfeBe4XaW/view?usp=sharing" },
+        { title: "Promo Reel 5", driveUrl: "https://drive.google.com/file/d/1JGStZTsy2BAT7qHikZJcQBSGWcJpfXpn/view?usp=sharing" },
+        { title: "Promo Reel 6", driveUrl: "https://drive.google.com/file/d/1h_Noyqhya6IwXGUvJrBwBDCqAL9Euoio/view?usp=sharing" },
+        { title: "Promo Reel 7", driveUrl: "https://drive.google.com/file/d/10a2Y2qxrek-v7GOVR4cDgP_boLIDFi0-/view?usp=sharing" },
+        { title: "Promo Reel 8", driveUrl: "https://drive.google.com/file/d/1Poa0-w9PDRfJRxrVX1k2LmocWNLidutp/view?usp=sharing" },
+        { title: "Promo Reel 9", driveUrl: "https://drive.google.com/file/d/1mm2P5NAhJ0h3o7csf6Vaj3_Md583yC19/view?usp=sharing" },
+        { title: "Promo Reel 10", driveUrl: "https://drive.google.com/file/d/1OOQGm84Bk8L61cL1qMJGEIvgxOVHBc4c/view?usp=sharing" },
+        { title: "Promo Reel 11", driveUrl: "https://drive.google.com/file/d/1EpIIp6exgbnN3X5rExEGobvZiQ0b8zr9/view?usp=sharing" },
+        { title: "Promo Reel 12", driveUrl: "https://drive.google.com/file/d/1m7lIx_GSp8e4sleOp1WVR4fbD7MQkK8L/view?usp=sharing" },
+        { title: "Promo Reel 13", driveUrl: "https://drive.google.com/file/d/12HU1lm06KK4EzNN3CAK8qgwMhf-5hmaS/view?usp=sharing" },
+        { title: "Promo Reel 14", driveUrl: "https://drive.google.com/file/d/1WiWMiARikFmFi2MDOa6kXf_12Fkx_CBO/view?usp=sharing" },
+        { title: "Promo Reel 15", driveUrl: "https://drive.google.com/file/d/1rqbX6Ul2DXYhC0rALcZtYgrz4UsCp-il/view?usp=sharing" },
+        { title: "Promo Reel 16", driveUrl: "https://drive.google.com/file/d/1odI_ANOl5t9135WGSFfiDT0CzNRmCfj6/view?usp=sharing" },
+        { title: "Promo Reel 17", driveUrl: "https://drive.google.com/file/d/12V_zb14lWQ6sHXpY_hLq7I85A_mPKyyP/view?usp=sharing" },
+        { title: "Promo Reel 18", driveUrl: "https://drive.google.com/file/d/1BcUS7_Ljldndn_HVlkZgypBW9V2L6cXW/view?usp=sharing" },
+        { title: "Promo Reel 19", driveUrl: "https://drive.google.com/file/d/1PQK4l_8EVxFly8-cnnSAWd2YJvvEWvhw/view?usp=sharing" },
+        { title: "Promo Reel 20", driveUrl: "https://drive.google.com/file/d/1gJO5-Kzsj3EySDr3QuffK3EQa1vlXXbl/view?usp=sharing" },
+        { title: "Promo Reel 21", driveUrl: "https://drive.google.com/file/d/1n2w2cTh0HEylJNnDV4-hTqaoyDhQPadO/view?usp=sharing" }
       ] },
       { name: "Solar Fusion Power", videos: [
-        { title: "Solar Fusion Power — Week 1, Day 1", driveUrl: "https://drive.google.com/file/d/1XCN_LT35ent7W2VB8f0EtoJoYyJYXkib/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 2", driveUrl: "https://drive.google.com/file/d/1hU_WsulLIFNs1W7GRRY56TtY70yUxn_n/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 3", driveUrl: "https://drive.google.com/file/d/1ZQH3dpRbxluQRJrWXhrNUNyKLyfvpH3w/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 4", driveUrl: "https://drive.google.com/file/d/1ACb7m1u_9--CvK-fkREXbuOWWqLkdUfS/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 5", driveUrl: "https://drive.google.com/file/d/1Kv1gm5nBSijtt0gE5NZ7PspbWa1UpOYu/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 6", driveUrl: "https://drive.google.com/file/d/1UCFzFlp0GPuLTtk1MkhXL8YZvW05DLKZ/view?usp=sharing" },
-        { title: "Solar Fusion Power — Week 1, Day 7", driveUrl: "https://drive.google.com/file/d/1i2sHScsKxivNhty15na6hB2AGYokmL1z/view?usp=sharing" }
+        { title: "Promo Reel 1", driveUrl: "https://drive.google.com/file/d/1XCN_LT35ent7W2VB8f0EtoJoYyJYXkib/view?usp=sharing" },
+        { title: "Promo Reel 2", driveUrl: "https://drive.google.com/file/d/1hU_WsulLIFNs1W7GRRY56TtY70yUxn_n/view?usp=sharing" },
+        { title: "Promo Reel 3", driveUrl: "https://drive.google.com/file/d/1ZQH3dpRbxluQRJrWXhrNUNyKLyfvpH3w/view?usp=sharing" },
+        { title: "Promo Reel 4", driveUrl: "https://drive.google.com/file/d/1ACb7m1u_9--CvK-fkREXbuOWWqLkdUfS/view?usp=sharing" },
+        { title: "Promo Reel 5", driveUrl: "https://drive.google.com/file/d/1Kv1gm5nBSijtt0gE5NZ7PspbWa1UpOYu/view?usp=sharing" },
+        { title: "Promo Reel 6", driveUrl: "https://drive.google.com/file/d/1UCFzFlp0GPuLTtk1MkhXL8YZvW05DLKZ/view?usp=sharing" },
+        { title: "Promo Reel 7", driveUrl: "https://drive.google.com/file/d/1i2sHScsKxivNhty15na6hB2AGYokmL1z/view?usp=sharing" }
       ] }
     ]},
     { name: "Sample Reels", tagline: "Sample work by category", subfolders: [
