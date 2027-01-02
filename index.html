@@ -98,6 +98,9 @@
   .contact-slots{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
   .slot{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:12px 18px;font-weight:700;font-size:14px}
   .slot span{color:var(--accent2)}
+  a.slot{color:var(--text);text-decoration:none}
+  a.slot:hover{border-color:var(--accent2)}
+  a.slot span{color:var(--accent2)}
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
   dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--text);max-width:min(920px,94vw);width:920px;padding:0}
   dialog::backdrop{background:rgba(0,0,0,.78)}
@@ -170,11 +173,12 @@
   <div class="wrap" id="contact">
     <div class="contact">
       <h2>Let's Work Together</h2>
-      <p>Want content like this for your brand? Contact details are being added here soon.</p>
+      <p>Want content like this for your brand? Reach out on any of these:</p>
       <div class="contact-slots">
-        <div class="slot">Email — <span>Coming soon</span></div>
+        <a class="slot" href="mailto:siddiquiaf30@gmail.com">Email — <span>siddiquiaf30@gmail.com</span></a>
+        <a class="slot" href="https://www.facebook.com/share/1ABWkTT3Dt/" target="_blank" rel="noopener noreferrer">Facebook — <span>Siddiqui Afs ↗</span></a>
+        <a class="slot" href="https://www.instagram.com/raheen0107" target="_blank" rel="noopener noreferrer">Instagram — <span>@raheen0107 ↗</span></a>
         <div class="slot">WhatsApp — <span>Coming soon</span></div>
-        <div class="slot">Social Media — <span>Coming soon</span></div>
       </div>
     </div>
   </div>
